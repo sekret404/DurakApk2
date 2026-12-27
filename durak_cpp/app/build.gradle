@@ -1,0 +1,16 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.durak.cpp'
+    compileSdk 35
+    ndkVersion '27.0.12077973'
+    defaultConfig {
+        applicationId 'com.durak.cpp'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '0.2'
+        ndk { abiFilters 'arm64-v8a', 'armeabi-v7a' }
+        externalNativeBuild { cmake { arguments '-DPLATFORM=Android', '-DANDROID_STL=c++_static' } }
+    }
+    externalNativeBuild { cmake { path 'src/main/cpp/CMakeLists.txt' } }
+}
